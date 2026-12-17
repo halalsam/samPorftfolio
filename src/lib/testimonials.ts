@@ -56,7 +56,8 @@ async function fromSheet(): Promise<Testimonial[]> {
         quote: cell(row, at.quote),
         name: firstOnly ? fullName.split(/\s+/)[0] : fullName,
         role: firstOnly ? undefined : cell(row, at.role) || undefined,
-        project: cell(row, at.project) || undefined,
+        // The form's project dropdown ends with "Something else"; show no project then.
+        project: /^something else$/i.test(cell(row, at.project)) ? undefined : cell(row, at.project) || undefined,
       };
     })
     .filter((t) => t.quote && t.name);

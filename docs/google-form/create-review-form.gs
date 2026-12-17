@@ -37,9 +37,23 @@ function createReviewForm() {
     .setHelpText('As you want it shown, for example "Founder, Lade Digital".')
     .setRequired(false);
 
-  form
-    .addTextItem()
-    .setTitle('Which project did we work on?')
+  // A dropdown of the projects on samcode.in. Add new ones here (or in the
+  // form editor) as they ship. Dropdowns can't take a typed-in answer, so
+  // "Something else" covers anything not listed.
+  var project = form.addListItem().setTitle('Which project did we work on?');
+  project
+    .setChoiceValues([
+      '36X',
+      'GarageFlow',
+      'CK Darji',
+      'FirstMerge',
+      'Lade Digital',
+      'CourtPilot',
+      'prmpt',
+      'Divide by Zero',
+      'Only Education',
+      'Something else',
+    ])
     .setRequired(true);
 
   form
