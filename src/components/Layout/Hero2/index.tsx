@@ -68,7 +68,6 @@ const Hero2 = () => {
 export default Hero2;
 
 const Text = ({ scrollYProgress }: { scrollYProgress: MotionValue<number> }) => {
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [3, 0]);
   const scale = useTransform(scrollYProgress, [0.1, 1], [1, 0.6]);
   const y = useTransform(scrollYProgress, [0, 0.8], [3, 1]);
   const heroTitle = 'SAM';
@@ -76,7 +75,7 @@ const Text = ({ scrollYProgress }: { scrollYProgress: MotionValue<number> }) => 
     'Full-stack developer & designer — apps, web apps, desktop, and the servers behind them If it runs on a screen, I can design it, build it and ship it';
   return (
     <motion.div
-      style={{ opacity, scale, y, willChange: 'transform, opacity' }}
+      style={{ scale, y, willChange: 'transform' }}
       className=" z-10   "
     >
       <div className="hero-title1 flex h-full w-full flex-col px-10 text-[35vw] leading-tight sm:mb-0 sm:items-center sm:text-[20vw]">
