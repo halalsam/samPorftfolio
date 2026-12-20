@@ -346,7 +346,7 @@ const AboutMe = () => {
                 className="from-black-500 relative h-full w-full  "
               >
                 <Image
-                  src="/sam2.png"
+                  src="/sam-bw.jpg"
                   alt="Sam Khan"
                   fill
                   className="rounded-lg object-cover object-center "
