@@ -4,18 +4,18 @@ import { image } from '../media';
 // link out. Same entry shape, `kind: 'archive'`, no blocks.
 
 const archive = [
-  {
-    slug: 'aelzel',
-    kind: 'archive',
-    order: 10,
-    title: 'Aelzel',
-    year: '2024',
-    role: 'Design & Development',
-    live: false,
-    links: [{ label: 'GitHub', href: 'https://github.com/Sammk21/AfStore', kind: 'repo' }],
-    cover: image('/images/archive/aelzel.webp', 'Aelzel store', 640, 494),
-    theme: { mode: 'dark', accent: '#D4A373' },
-  },
+  // {
+  //   slug: 'aelzel',
+  //   kind: 'archive',
+  //   order: 10,
+  //   title: 'Aelzel',
+  //   year: '2024',
+  //   role: 'Design & Development',
+  //   live: false,
+  //   links: [{ label: 'GitHub', href: 'https://github.com/Sammk21/AfStore', kind: 'repo' }],
+  //   cover: image('/images/archive/aelzel.webp', 'Aelzel store', 640, 494),
+  //   theme: { mode: 'dark', accent: '#D4A373' },
+  // },
   {
     slug: 'divide-by-zero',
     kind: 'archive',
