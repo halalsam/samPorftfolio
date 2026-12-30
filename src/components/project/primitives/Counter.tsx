@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, useInView } from 'framer-motion';
 
-/** Counts up once when scrolled into view. Non-numeric values render as-is. */
 interface CounterProps {
   value: number | string;
   decimals?: number;
@@ -12,6 +11,10 @@ interface CounterProps {
   className?: string;
 }
 
+/** Counts up once when scrolled into view. Non-numeric values render as-is.
+ *  The final value is the only real text: it's transparent, holds the width,
+ *  and is what screen readers, crawlers and copy-paste get. The moving number
+ *  is drawn over it from a data attribute, so it never doubles the text. */
 export default function Counter({ value, decimals = 0, prefix = '', suffix = '', className = '' }: CounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   // Vertical inset only: a horizontal one would hide numbers at the start of
@@ -30,15 +33,23 @@ export default function Counter({ value, decimals = 0, prefix = '', suffix = '',
     return () => controls.stop();
   }, [inView, numeric, value]);
 
-  const text = numeric
-    ? Number(shown).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
-    : shown;
+  const format = (v: number | string) =>
+    typeof v === 'number'
+      ? v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+      : v;
 
   return (
-    <span ref={ref} className={`tabular-nums ${className}`}>
-      {prefix}
-      {text}
-      {suffix}
+    <span ref={ref} className={`relative inline-block tabular-nums ${className}`}>
+      <span className="opacity-0">
+        {prefix}
+        {format(value)}
+        {suffix}
+      </span>
+      <span
+        aria-hidden
+        data-shown={`${prefix}${format(shown)}${suffix}`}
+        className="absolute inset-0 whitespace-pre before:content-[attr(data-shown)]"
+      />
     </span>
   );
 }
