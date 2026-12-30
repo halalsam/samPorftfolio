@@ -211,7 +211,7 @@ const RecentWork = ({ cards = [] }: { cards?: WorkCard[] }) => {
 
   return (
     <section id="work" className="my-24 scroll-mt-24">
-      <SectionTitle text="Recent Work" />
+      <SectionTitle text="See what I’ve built." />
       <ol
         className="mt-12 sm:mt-16"
         onPointerMove={(e) => e.pointerType !== 'touch' && place(e.clientX, e.clientY)}

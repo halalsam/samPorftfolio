@@ -62,7 +62,7 @@ const x36 = {
     {
       __component: 'blocks.gallery',
       navLabel: 'Storefront',
-      heading: 'The storefront',
+      heading: 'Walk through the shop',
       columns: 2,
       items: [
         { media: image(`${P}/home-desktop-top.jpg`, '36X home — Born on brick, built for motion', 1600, 1000), frame: 'browser', caption: 'Home', url: '36x.in' },
@@ -144,7 +144,7 @@ const x36 = {
     {
       __component: 'blocks.stats',
       navLabel: 'Numbers',
-      heading: 'By the numbers',
+      heading: 'What it takes to run a label online',
       note: 'Counted from the monorepo (Oct 2026).',
       items: [
         { value: 278, label: 'commits', detail: 'Apr → Sep 2026' },

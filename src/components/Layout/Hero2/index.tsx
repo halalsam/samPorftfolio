@@ -2,6 +2,7 @@
 import { slideUpTitle } from '@/animation/anim';
 import { useScroll, useTransform, motion, type MotionValue } from 'framer-motion';
 import React, { useRef } from 'react';
+import Link from 'next/link';
 import localFont from 'next/font/local';
 import MagneticButton from '@/components/Common/magnetic-button';
 
@@ -71,8 +72,8 @@ const Text = ({ scrollYProgress }: { scrollYProgress: MotionValue<number> }) => 
   const scale = useTransform(scrollYProgress, [0.1, 1], [1, 0.6]);
   const y = useTransform(scrollYProgress, [0, 0.8], [3, 1]);
   const heroTitle = 'SAM';
-  const heroPara =
-    'Full-stack developer & designer — apps, web apps, desktop, and the servers behind them If it runs on a screen, I can design it, build it and ship it';
+  const heroHeadline = 'I build apps and websites.';
+  const heroPara = 'You bring the idea. I design it, build it, ship it and keep it running.';
   return (
     <motion.div
       style={{ scale, y, willChange: 'transform' }}
@@ -80,7 +81,7 @@ const Text = ({ scrollYProgress }: { scrollYProgress: MotionValue<number> }) => 
     >
       <div className="hero-title1 flex h-full w-full flex-col px-10 text-[35vw] leading-tight sm:mb-0 sm:items-center sm:text-[20vw]">
         <MagneticButton>
-          <h1 aria-label="Sam, full-stack developer and designer" className="flex justify-center">
+          <div role="img" aria-label="Sam" className="flex justify-center">
             {heroTitle.split('').map((word, index) => {
               return (
                 <motion.span
@@ -95,25 +96,33 @@ const Text = ({ scrollYProgress }: { scrollYProgress: MotionValue<number> }) => 
                 </motion.span>
               );
             })}
-          </h1>
+          </div>
         </MagneticButton>
 
-        <div className="hero-para1 relative -mt-2 flex w-full justify-center sm:-mt-6">
+        <div className="hero-para1 relative -mt-2 flex w-full flex-col items-center gap-2 sm:-mt-6 sm:gap-3">
+          <h1 className="hero-para text-balance text-center text-[clamp(26px,7.5vw,34px)] font-semibold leading-tight text-white sm:text-[clamp(30px,3vw,52px)]">
+            {heroHeadline}
+          </h1>
           <motion.p
             variants={slideUpTitle}
             initial="initial"
             animate="open"
             exit="closed"
-            className="text-secondary-100 hero-para relative mx-auto max-w-[44ch] text-wrap py-1 text-center text-[clamp(15px,4.2vw,20px)] font-medium leading-snug sm:max-w-[40ch] sm:text-[clamp(16px,1.5vw,24px)]"
+            className="text-secondary-100 hero-para relative mx-auto max-w-[44ch] text-balance py-1 text-center text-[clamp(15px,4.2vw,20px)] font-medium leading-snug sm:max-w-[40ch] sm:text-[clamp(16px,1.5vw,24px)]"
           >
-            {heroPara.split(' ').map((word, index) => {
-              return (
-                <span key={index} className=" hero-para mr-1.5 inline-block">
-                  {word}
-                </span>
-              );
-            })}
+            {heroPara}
           </motion.p>
+          <div className="hero-para pb-2 pt-4 text-base">
+            <MagneticButton>
+              <Link
+                href="/contact"
+                className="group inline-flex min-h-11 items-center gap-3 rounded-full border border-white/25 px-6 py-3 text-base text-white outline-hidden transition-[background-color,color,border-color] duration-300 hover:border-white hover:bg-white hover:text-black focus-visible:border-white focus-visible:bg-white focus-visible:text-black motion-reduce:transition-none"
+              >
+                <span aria-hidden className="h-2 w-2 rounded-full bg-signal" />
+                Tell me what you want built
+              </Link>
+            </MagneticButton>
+          </div>
         </div>
       </div>
     </motion.div>

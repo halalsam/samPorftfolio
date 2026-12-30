@@ -9,16 +9,17 @@ import {
   type MotionValue,
 } from 'framer-motion';
 import Image from 'next/image';
+import SectionTitle from '@/components/Common/section-title';
 import React, { useRef } from 'react';
 import { PiArrowBendRightDownThin } from 'react-icons/pi';
 
 const services = [
   {
-    title: 'Full-Stack Web Apps',
+    title: 'Websites & web apps',
     artifact: 'bloom',
     top: 'top-[12%]',
     description:
-      'End-to-end product engineering — React & Next.js frontends backed by NestJS, Node and Express APIs on PostgreSQL and Redis. JWT auth, Meilisearch-powered search, and headless CMS or commerce backends with Strapi and Medusa.',
+      'An online store, a customer login, an admin page for your team. I build what people see and everything behind it.',
     bullets: [
       'Next.js · NestJS · Node',
       'PostgreSQL · Redis · Meilisearch',
@@ -26,11 +27,11 @@ const services = [
     ],
   },
   {
-    title: 'Mobile & Desktop',
+    title: 'Phone & desktop apps',
     artifact: 'quad',
     top: 'top-[20%]',
     description:
-      'One codebase, every screen. Native-feel iOS and Android apps with React Native and Expo, desktop tooling with JavaScript and Java — shipped from prototype to store-ready build.',
+      'One app that works on iPhone and Android, taken all the way to the app stores. Need it on a PC with no internet? I build those too.',
     bullets: [
       'React Native · Expo',
       'TypeScript · Java',
@@ -38,11 +39,11 @@ const services = [
     ],
   },
   {
-    title: 'Cloud, DevOps & Linux',
+    title: 'Hosting & upkeep',
     artifact: 'rings',
     top: 'top-[28%]',
     description:
-      'I run what I build. Linux servers, AWS (EC2, S3, EBS), containers orchestrated with Docker and Kubernetes, and infrastructure defined in Terraform — so your product scales without waking you at 3am.',
+      'I run what I build. I set up the servers and backups and put your product live, so it can grow without waking you at 3am.',
     bullets: [
       'AWS — EC2 · S3 · EBS',
       'Docker · Kubernetes · Terraform',
@@ -50,11 +51,11 @@ const services = [
     ],
   },
   {
-    title: 'Design & Motion',
+    title: 'Design & motion',
     artifact: 'petals',
     top: 'top-[36%]',
     description:
-      'Interfaces that feel designed, not assembled. Wireframes and visual systems in Figma and Canva, brought to life with GSAP and Framer Motion — plus an AI-augmented workflow with Claude Code to move faster than the brief.',
+      'Interfaces that feel designed, not assembled. I design the screens and build them too, so nothing gets lost in between.',
     bullets: [
       'Figma · Canva',
       'GSAP · Framer Motion',
@@ -254,10 +255,7 @@ const AboutMe = () => {
   const y = useTransform(scrollYProgress, [0, 1], [1, 8]);
 
   const text =
-    "I'm a full-stack developer who takes products from idea to production — web apps, mobile apps, desktop tools and the servers they run on. Design, code, deploy: I own the whole pipeline, so what ships is fast, scalable and hard to forget.";
-  const About = 'AboutMe.';
-
-  const whatIdotext = 'WhatIdo.';
+    "I'm Sam. I design your app or website, write the code, put it live and look after it once it's running. You talk to one person the whole way through.";
   const stackTitle = 'TheStack.';
   const cardsRef = useRef(null);
   const { scrollYProgress: cardsProgress } = useScroll({
@@ -265,40 +263,14 @@ const AboutMe = () => {
     offset: ['start start', 'end end'],
   });
   const description = useRef(null);
-  const aboutMe = useRef(null);
-  const whatIdoref = useRef(null);
   const stackRef = useRef(null);
   const isInView = useInView(description, { once: true });
-  const aboutInView = useInView(aboutMe, { once: true });
-  const whatIdoInView = useInView(whatIdoref, { once: true });
   const stackInView = useInView(stackRef, { once: true });
 
   return (
     <>
       <section ref={container} className="relative ">
-        <div
-          ref={aboutMe}
-          className=" flex justify-start text-[12vw] font-bold sm:text-[8vw]"
-        >
-          {About.split('').map((word, index) => {
-            return (
-              <span
-                className="relative inline-flex overflow-hidden text-center "
-                key={index}
-              >
-                <motion.span
-                  className="inline-block"
-                  variants={slideUpTitle}
-                  custom={index}
-                  animate={aboutInView ? 'open' : 'closed'}
-                  transition={{ ease: [0.16, 1, 0.3, 1] }}
-                >
-                  {word}
-                </motion.span>
-              </span>
-            );
-          })}
-        </div>
+        <SectionTitle text="You deal with me." />
         <div className=" flex w-full justify-center sm:mt-14">
           <div className="relative  flex justify-center sm:gap-x-24   ">
             <motion.svg
@@ -416,27 +388,9 @@ const AboutMe = () => {
           </p>
         </div>
         <div className="flex flex-col justify-between sm:flex-row">
-          <div ref={whatIdoref} className=" flex ">
-            {whatIdotext.split('').map((word, index) => {
-              return (
-                <span
-                  className="relative inline-flex overflow-hidden text-center text-[12vw] font-bold sm:text-[8vw] "
-                  key={index}
-                >
-                  <motion.span
-                    className="inline-block"
-                    variants={slideUpTitle}
-                    custom={index}
-                    animate={whatIdoInView ? 'open' : 'closed'}
-                  >
-                    {word}
-                  </motion.span>{' '}
-                </span>
-              );
-            })}
-          </div>
+          <SectionTitle text="What I can build you." className="sm:max-w-[6.5em]" />
           <div className="flex flex-col items-center gap-x-5 text-xl sm:flex-row">
-            <h1>apps, web, servers — the lot</h1>
+            <p className="whitespace-nowrap">apps, web, servers, the lot</p>
             <span className="text-3xl">
               <PiArrowBendRightDownThin />
             </span>

@@ -31,7 +31,7 @@ const firstmerge = {
     {
       __component: 'blocks.features',
       navLabel: 'Highlights',
-      heading: 'Highlights',
+      heading: 'How it picks a winner',
       items: [
         { title: 'The Merge Score', body: 'A single signal that blends claim status, repo activity, and maintainer merge behaviour so contributors invest time in work that actually lands.' },
         { title: 'Live issue intelligence', body: 'Thousands of issues tracked and verified continuously, filterable by language, size, popularity, and whether they are still unclaimed.' },
