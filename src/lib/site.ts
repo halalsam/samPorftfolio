@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { EMAIL, SOCIALS } from '@/lib/contact';
+import { EMAIL, PHONE, SOCIALS } from '@/lib/contact';
 import type { Project } from '@/lib/content/types';
+import type { Post } from '@/lib/blog';
 
 // One place for who the site is about and where it lives. Metadata, the
 // sitemap, robots, the manifest, OG images and JSON-LD all read from here.
@@ -23,8 +24,9 @@ export const SITE = {
   alternateNames: ['Sam', 'Sammk21'],
   jobTitle: 'Full-Stack Developer & Designer',
   title: 'Sameer Khan (Sam) — Full-Stack Developer & Designer',
+  // Written for people hiring, not for employers: what Sam makes and for whom.
   description:
-    'Sam (Sameer Khan) — full-stack developer & designer building web apps, mobile apps and backends with Next.js, NestJS and React Native.',
+    'Sameer Khan (Sam) designs, builds and runs web apps, mobile apps and their servers for founders, startups and small businesses. Next.js, NestJS, React Native.',
   locale: 'en_US',
   background: '#100f0f',
   signal: '#ff2b1f',
@@ -76,16 +78,27 @@ interface PageMeta {
   path?: string;
   type?: 'website' | 'article';
   absoluteTitle?: boolean;
+  /** Blog posts: dates (YYYY-MM-DD) and tags for og:article:*. */
+  article?: { publishedTime: string; modifiedTime?: string; tags?: string[] };
+  noindex?: boolean;
 }
 
-export function pageMetadata({ title, description = SITE.description, path = '/', type = 'website', absoluteTitle = false }: PageMeta): Metadata {
+export const RSS_PATH = '/blog/rss.xml';
+
+export function pageMetadata({ title, description = SITE.description, path = '/', type = 'website', absoluteTitle = false, article, noindex = false }: PageMeta): Metadata {
   const ogTitle = absoluteTitle || !title ? title ?? SITE.title : `${title} — ${SITE.name}`;
+  const og = { url: path, siteName: SITE.name, locale: SITE.locale, title: ogTitle, description };
   return {
     title: absoluteTitle ? { absolute: title ?? SITE.title } : title,
     description,
-    alternates: { canonical: path },
-    openGraph: { type, url: path, siteName: SITE.name, locale: SITE.locale, title: ogTitle, description },
+    // The feed is advertised on every page (alternates replace the root's).
+    alternates: { canonical: path, types: { 'application/rss+xml': [{ url: RSS_PATH, title: `${SITE.name} — Blog` }] } },
+    openGraph:
+      type === 'article'
+        ? { ...og, type: 'article', publishedTime: article?.publishedTime, modifiedTime: article?.modifiedTime, authors: [SITE_URL], tags: article?.tags }
+        : { ...og, type: 'website' },
     twitter: { card: 'summary_large_image', title: ogTitle, description },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -99,9 +112,12 @@ export const personJsonLd = () => ({
   alternateName: SITE.alternateNames,
   url: SITE_URL,
   email: EMAIL.href,
+  telephone: PHONE.href.replace('tel:', ''),
+  address: { '@type': 'PostalAddress', addressCountry: 'IN' },
   jobTitle: SITE.jobTitle,
   description: SITE.description,
-  image: absoluteUrl('/sam2.png'),
+  // The logo mark, square and full-bleed, so it crops cleanly in any preview.
+  image: absoluteUrl('/brand/icon-maskable-512.png'),
   knowsAbout: SITE.knowsAbout,
   sameAs: SOCIALS.map((s) => s.href),
 });
@@ -140,7 +156,8 @@ export const projectJsonLd = (project: Project) => {
       description: project.seo?.description ?? project.summary,
       abstract: project.tagline,
       image,
-      dateCreated: project.year || undefined,
+      // Only a plain year is a valid date; ranges like "2025—26" are left out.
+      dateCreated: /^\d{4}$/.test(project.year ?? '') ? project.year : undefined,
       keywords: project.platforms?.join(', ') || undefined,
       creator: { '@id': PERSON_ID },
       author: { '@id': PERSON_ID },
@@ -157,3 +174,71 @@ export const projectJsonLd = (project: Project) => {
     },
   ];
 };
+
+export const BLOG_DESCRIPTION =
+  'How my projects were built, and what to check before you pay someone to build yours. Notes for founders, clubs, small businesses and developers.';
+
+const author = () => ({ '@type': 'Person', '@id': PERSON_ID, name: SITE.name, url: SITE_URL });
+const BLOG_URL = `${SITE_URL}/blog`;
+const BLOG_ID = `${BLOG_URL}#blog`;
+
+const breadcrumbs = (trail: { name: string; url: string }[]) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', url: SITE_URL }, ...trail].map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: t.url })),
+});
+
+export const blogJsonLd = (posts: Pick<Post, 'slug'>[]) => [
+  {
+    '@type': 'Blog',
+    '@id': BLOG_ID,
+    url: BLOG_URL,
+    name: `${SITE.name} — Blog`,
+    description: BLOG_DESCRIPTION,
+    inLanguage: 'en',
+    author: author(),
+    publisher: { '@id': PERSON_ID },
+    isPartOf: { '@id': WEBSITE_ID },
+    blogPost: posts.map((p) => ({ '@id': `${absoluteUrl(`/blog/${p.slug}`)}#post` })),
+  },
+  breadcrumbs([{ name: 'Blog', url: BLOG_URL }]),
+];
+
+export const blogPostingJsonLd = (post: Post) => {
+  const url = absoluteUrl(`/blog/${post.slug}`);
+  return [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${url}#post`,
+      url,
+      mainEntityOfPage: url,
+      headline: post.title,
+      description: post.description,
+      image: [absoluteUrl(post.cover.url), absoluteUrl(`/blog/${post.slug}/opengraph-image`)],
+      datePublished: post.published,
+      dateModified: post.updated,
+      author: author(),
+      publisher: author(),
+      isPartOf: { '@id': BLOG_ID },
+      inLanguage: 'en',
+      wordCount: post.words,
+      keywords: post.tags?.join(', ') || undefined,
+      about: post.project ? { '@id': `${absoluteUrl(`/projects/${post.project}`)}#work` } : undefined,
+    },
+    breadcrumbs([
+      { name: 'Blog', url: BLOG_URL },
+      { name: post.title, url },
+    ]),
+  ];
+};
+
+export const contactPageJsonLd = () => [
+  {
+    '@type': 'ContactPage',
+    '@id': `${absoluteUrl('/contact')}#page`,
+    url: absoluteUrl('/contact'),
+    name: `Contact ${SITE.name}`,
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: { '@id': PERSON_ID },
+  },
+  breadcrumbs([{ name: 'Contact', url: absoluteUrl('/contact') }]),
+];

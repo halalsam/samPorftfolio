@@ -3,11 +3,12 @@ import Wrapper from '@/components/Wrapper';
 import CustomCursor from '@/components/custom-crusor/Cursor';
 import AppContext from '@/context/globalContext';
 import ContactSheet from '@/components/Contact';
-import { pageMetadata } from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import { contactPageJsonLd, pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata({
   title: 'Contact',
-  description: 'Email, phone and social links for Sam (Sameer Khan), a full-stack developer and designer.',
+  description: 'Send Sameer Khan (Sam) an enquiry about your web app, mobile app or backend, or get in touch by email, phone, LinkedIn or Instagram.',
   path: '/contact',
 });
 
@@ -15,6 +16,7 @@ export const metadata = pageMetadata({
 export default function Contact() {
   return (
     <AppContext>
+      <JsonLd data={contactPageJsonLd()} />
       <div className="flex min-h-screen flex-col">
         <CustomCursor />
         <Page showPreloader={false} showFooter={false}>
