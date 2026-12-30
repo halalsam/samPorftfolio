@@ -3,7 +3,7 @@ import { SITE } from '@/lib/site';
 // /manifest.webmanifest — install name and icons, all cut from the header mark.
 export default function manifest() {
   return {
-    name: `${SITE.name} — Portfolio`,
+    name: `${SITE.name} | Portfolio`,
     short_name: SITE.shortName,
     description: SITE.description,
     start_url: '/',

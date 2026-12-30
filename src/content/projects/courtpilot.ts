@@ -20,14 +20,14 @@ const courtpilot = {
     'CourtPilot runs badminton club nights on one Windows PC, fully offline. Players check in, a skill-aware engine picks fair, balanced games of four, courts turn over by timer or as each game finishes, and a TV screen tells everyone where to go. Skill ratings learn from every result.',
   live: false,
   links: [],
-  cover: image(`${P}/board-timer.jpg`, 'CourtPilot board — four courts in play, the waiting queue and the unavailable list', 1600, 1000),
+  cover: image(`${P}/board-timer.jpg`, 'CourtPilot board: four courts in play, the waiting queue and the unavailable list', 1600, 1000),
   theme: { mode: 'light', accent: '#046C46', background: '#F4F6F5', surface: '#FFFFFF' },
   hero: {
     variant: 'image',
-    media: image(`${P}/board-timer.jpg`, 'CourtPilot board in timer mode — every court explains its pick', 1600, 1000),
+    media: image(`${P}/board-timer.jpg`, 'CourtPilot board in timer mode, where every court explains its pick', 1600, 1000),
   },
   seo: {
-    title: 'CourtPilot — offline court allocation for badminton clubs',
+    title: 'CourtPilot: offline court allocation for badminton clubs',
     description: 'Electron + React desktop app with a pure TypeScript allocation engine, OpenSkill ratings, SQLite crash recovery and a live TV display.',
   },
   blocks: [
@@ -35,7 +35,7 @@ const courtpilot = {
       __component: 'blocks.overview',
       navLabel: 'Overview',
       heading: 'Clubs still rotate players with a peg board. It isn’t fair, and everyone knows it.',
-      body: 'A peg board depends on one volunteer, gives uneven court time, repeats the same partners and produces lopsided games. CourtPilot replaces it with a desktop app that checks players in, picks **balanced and varied foursomes** automatically, puts them on courts and shows the result on a big screen — all evening, with **zero internet**.\n\nI wrote the functional spec and engine spec, then built the whole thing: the allocation engine, the SQLite data layer, the Electron app, the TV display, licensing and the Windows installer.',
+      body: 'A peg board depends on one volunteer, gives uneven court time, repeats the same partners and produces lopsided games. CourtPilot replaces it with a desktop app that checks players in, picks **balanced and varied foursomes** automatically, puts them on courts and shows the result on a big screen all evening, with **zero internet**.\n\nI wrote the functional spec and engine spec, then built the whole thing: the allocation engine, the SQLite data layer, the Electron app, the TV display, licensing and the Windows installer.',
       facts: [
         { label: 'Role', value: 'Spec, engine, desktop app, packaging' },
         { label: 'Built', value: '15 → 16 Oct 2026, M0 → M10' },
@@ -49,10 +49,10 @@ const courtpilot = {
       heading: 'One board for the operator, one screen for the hall',
       columns: 2,
       items: [
-        { media: image(`${P}/court-zoom.jpg`, 'Round 1 court zoom — every court, its players and why it was picked', 1600, 1000), frame: 'none', caption: 'Timer mode: every court is picked at once and zoomed for the room.' },
-        { media: image(`${P}/tv-display.jpg`, 'TV display showing four courts and the round timer', 1600, 900), frame: 'none', caption: 'The TV display — a second window, mirrored live from the main process.' },
-        { media: image(`${P}/captain-suggest.jpg`, 'Game mode — the captain’s top three suggested teams with predicted balance', 1600, 1000), frame: 'none', caption: 'Game mode: the captain gets three ranked teams, each with its predicted balance.' },
-        { media: image(`${P}/board-game.jpg`, 'Game mode board — per-court timers, the captain and the queue', 1600, 1000), frame: 'none', caption: 'Courts turn over independently as each game finishes.' },
+        { media: image(`${P}/court-zoom.jpg`, 'Round 1 court zoom: every court, its players and why it was picked', 1600, 1000), frame: 'none', caption: 'Timer mode: every court is picked at once and zoomed for the room.' },
+        { media: image(`${P}/tv-display.jpg`, 'TV display showing four courts and the round timer', 1600, 900), frame: 'none', caption: 'The TV display: a second window, mirrored live from the main process.' },
+        { media: image(`${P}/captain-suggest.jpg`, 'Game mode: the captain’s top three suggested teams with predicted balance', 1600, 1000), frame: 'none', caption: 'Game mode: the captain gets three ranked teams, each with its predicted balance.' },
+        { media: image(`${P}/board-game.jpg`, 'Game mode board: per-court timers, the captain and the queue', 1600, 1000), frame: 'none', caption: 'Courts turn over independently as each game finishes.' },
       ],
     },
     {
@@ -61,11 +61,11 @@ const courtpilot = {
       heading: 'Built around a fair pick',
       intro: 'Every screen hangs off one question the engine answers in under 200 ms: who plays next, with whom, and against whom?',
       items: [
-        { tag: 'Engine', title: 'Balanced, varied foursomes', body: 'A weighted cost — predicted balance, skill spread, partner and opponent repeats, mixed ratio, fixed pairings — scored over every split, then a greedy build and seeded local search.' },
+        { tag: 'Engine', title: 'Balanced, varied foursomes', body: 'A weighted cost (predicted balance, skill spread, partner and opponent repeats, mixed ratio, fixed pairings) is scored over every split, then a greedy build and seeded local search.' },
         { tag: 'Ratings', title: 'Skill that learns', body: 'Players start from an admin grade of 1–10; OpenSkill ratings update after every result, so the engine’s idea of “even” sharpens week by week.' },
-        { tag: 'Explained', title: 'Every court says why', body: '“Balanced 50–50 · Ana waited longest · First time Ana & Ben partner” — a short reason under each court, so nobody has to ask the volunteer.' },
-        { tag: 'Two modes', title: 'Timer or game', body: 'Timer mode rotates every court together on a countdown. Game mode lets the captain pick a team — Suggest, Manual with live balance, or Auto — and courts turn over as games end.' },
-        { tag: 'Overrides', title: 'The operator always wins', body: 'Drag players between courts, switch two players, lock a court, pause a player or sit them out, and undo — every change written to the database first.' },
+        { tag: 'Explained', title: 'Every court says why', body: '“Balanced 50–50 · Ana waited longest · First time Ana & Ben partner”: a short reason under each court, so nobody has to ask the volunteer.' },
+        { tag: 'Two modes', title: 'Timer or game', body: 'Timer mode rotates every court together on a countdown. Game mode lets the captain pick a team (Suggest, Manual with live balance, or Auto), and courts turn over as games end.' },
+        { tag: 'Overrides', title: 'The operator always wins', body: 'Drag players between courts, switch two players, lock a court, pause a player or sit them out, and undo. Every change is written to the database first.' },
         { tag: 'Club admin', title: 'Everything a club night needs', body: 'Barcode check-in cards and a USB scanner, CSV import, pairings and rules, fees by cash, card or UPI, reports with CSV export, and backup to a USB stick.' },
       ],
     },
@@ -73,7 +73,7 @@ const courtpilot = {
       __component: 'blocks.architecture',
       navLabel: 'Architecture',
       heading: 'A pure engine, a database that is the truth',
-      intro: 'The engine is plain TypeScript with no I/O: time, the random seed and all state are passed in, so the same input always gives the same pick. The renderer never touches Node or the database — only typed tRPC procedures over Electron IPC. Hover a node to trace its connections.',
+      intro: 'The engine is plain TypeScript with no I/O: time, the random seed and all state are passed in, so the same input always gives the same pick. The renderer never touches Node or the database, only typed tRPC procedures over Electron IPC. Hover a node to trace its connections.',
       layers: [
         {
           label: 'Screens',
@@ -112,15 +112,15 @@ const courtpilot = {
       __component: 'blocks.rich-text',
       navLabel: 'Tuning',
       heading: 'Tuned by simulation, not by feel',
-      body: 'Each simulated player gets a hidden “true skill”, results are decided by a logistic function of the skill gap, and whole sessions are replayed on fixed seeds. The acceptance bar is strict: games-played spread of **at most one**, nobody sitting out two rounds in a row, **80% of courts inside 40–60** predicted balance, no partner pair repeating more than twice, and ratings that rank players by true skill with a Spearman correlation of at least 0.8.\n\nThe spec’s default weights failed it — at the original selection penalty, balance won and some players fell three or four games behind. The fix was to raise three weights, confirm them on fresh seeds, and record every trade-off. Game mode got its own weights after the sim showed a fixed captain plus a FIFO queue can never hit the timer-mode bar; its threshold is now measured against a plain queue on the same seeds.',
+      body: 'Each simulated player gets a hidden “true skill”, results are decided by a logistic function of the skill gap, and whole sessions are replayed on fixed seeds. The acceptance bar is strict: games-played spread of **at most one**, nobody sitting out two rounds in a row, **80% of courts inside 40–60** predicted balance, no partner pair repeating more than twice, and ratings that rank players by true skill with a Spearman correlation of at least 0.8.\n\nThe spec’s default weights failed it. At the original selection penalty, balance won and some players fell three or four games behind. The fix was to raise three weights, confirm them on fresh seeds, and record every trade-off. Game mode got its own weights after the sim showed a fixed captain plus a FIFO queue can never hit the timer-mode bar; its threshold is now measured against a plain queue on the same seeds.',
     },
     {
       __component: 'blocks.media',
       heading: 'Every session is kept',
-      media: image(`${P}/reports.jpg`, 'Reports — past sessions with games, winners and scores', 1600, 1000),
+      media: image(`${P}/reports.jpg`, 'Reports: past sessions with games, winners and scores', 1600, 1000),
       frame: 'none',
       width: 'wide',
-      caption: 'Reports: sessions, minutes and wins per player, and who still owes — everything exports to CSV.',
+      caption: 'Reports: sessions, minutes and wins per player, and who still owes. Everything exports to CSV.',
     },
     {
       __component: 'blocks.stats',

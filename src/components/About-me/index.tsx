@@ -45,7 +45,7 @@ const services = [
     description:
       'I run what I build. I set up the servers and backups and put your product live, so it can grow without waking you at 3am.',
     bullets: [
-      'AWS — EC2 · S3 · EBS',
+      'AWS: EC2 · S3 · EBS',
       'Docker · Kubernetes · Terraform',
       'Linux servers · CI/CD',
     ],

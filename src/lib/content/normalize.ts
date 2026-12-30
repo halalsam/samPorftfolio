@@ -6,7 +6,7 @@
 //   platforms: string[], tagline, summary, live: boolean,
 //   links: { label, href, kind }[], cover: Media | null,
 //   theme: { mode, accent, background, surface },
-//   hero: { variant: 'video' | 'image' | 'browser' | 'phone', media, url } | null,
+//   hero: { variant: 'video' | 'image' | 'browser' | 'phone', media, mobileMedia, url } | null,
 //   seo: { title, description } | null,
 //   blocks: { __component, id, ...fields }[]
 // }
@@ -141,7 +141,7 @@ export function normalizeProject(raw: unknown, { baseUrl }: { baseUrl?: string |
     .filter((l: Raw | null) => l?.href)
     .map((l: Raw) => ({ label: l.label || l.href, href: l.href, kind: (l.kind || 'web') as LinkKind }));
   const hero = isObj(p.hero)
-    ? { variant: p.hero.variant || 'image', media: normalizeMedia(p.hero.media, baseUrl, p.hero.poster), url: p.hero.url ?? null }
+    ? { variant: p.hero.variant || 'image', media: normalizeMedia(p.hero.media, baseUrl, p.hero.poster), mobileMedia: p.hero.mobileMedia ? normalizeMedia(p.hero.mobileMedia, baseUrl) : null, url: p.hero.url ?? null }
     : null;
   return {
     slug: p.slug,

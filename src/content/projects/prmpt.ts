@@ -19,14 +19,14 @@ const prmpt = {
     'prmpt is a landing page for an “archive collection” drop. Move the cursor and the model turns to follow it; scroll and a black gallery panel slides over the hero, product shots swell as they pass the centre of the screen, and the page ends on an oversized “view” button.',
   live: false,
   links: [{ label: 'GitHub', href: 'https://github.com/halalsam/prmpt', kind: 'repo' }],
-  cover: image(`${P}/hero-center.jpg`, 'prmpt — the archive collection hero', 1600, 1000),
+  cover: image(`${P}/hero-center.jpg`, 'prmpt: the archive collection hero', 1600, 1000),
   theme: { mode: 'light', accent: '#0A0A0A', background: '#FFFFFF', surface: '#F3F3F3' },
   hero: {
     variant: 'image',
-    media: image(`${P}/hero-center.jpg`, 'prmpt — the archive collection hero, cursor at rest in the centre', 1600, 1000),
+    media: image(`${P}/hero-center.jpg`, 'prmpt: the archive collection hero, cursor at rest in the centre', 1600, 1000),
   },
   seo: {
-    title: 'prmpt — a cursor-driven fashion drop page',
+    title: 'prmpt: a cursor-driven fashion drop page',
     description: 'React 19 + GSAP landing page: cursor-scrubbed WebP frame sequences on canvas, a scroll-choreographed gallery and exclusion-blended type.',
   },
   blocks: [
@@ -34,7 +34,7 @@ const prmpt = {
       __component: 'blocks.overview',
       navLabel: 'Overview',
       heading: 'A product page that looks back at you.',
-      body: 'Fashion drops live or die on the first few seconds. prmpt makes the hero **respond to the visitor**: the cursor’s distance from the centre of the screen scrubs one of two turntable shots, so the model turns left or right to follow it. Every line of type sits on top in `mix-blend-mode: exclusion`, so it stays readable over white backgrounds and black clothing alike.\n\nThe rest of the page is one long scroll choreography — gallery, outro, call to action — driven from a single animation loop.',
+      body: 'Fashion drops live or die on the first few seconds. prmpt makes the hero **respond to the visitor**: the cursor’s distance from the centre of the screen scrubs one of two turntable shots, so the model turns left or right to follow it. Every line of type sits on top in `mix-blend-mode: exclusion`, so it stays readable over white backgrounds and black clothing alike.\n\nThe rest of the page is one long scroll choreography (gallery, outro, call to action) driven from a single animation loop.',
       facts: [
         { label: 'Role', value: 'Design & front-end' },
         { label: 'Built', value: '21 Jul 2026' },
@@ -61,8 +61,8 @@ const prmpt = {
       heading: 'One hero, every angle',
       columns: 2,
       items: [
-        { media: image(`${P}/hero-scrub-left.jpg`, 'Cursor left of centre — the model turns one way', 1600, 1000), frame: 'browser', caption: 'Cursor left of centre', url: 'prmpt' },
-        { media: image(`${P}/hero-scrub-right.jpg`, 'Cursor at the right edge — the model turns the other way', 1600, 1000), frame: 'browser', caption: 'Cursor at the right edge', url: 'prmpt' },
+        { media: image(`${P}/hero-scrub-left.jpg`, 'Cursor left of centre: the model turns one way', 1600, 1000), frame: 'browser', caption: 'Cursor left of centre', url: 'prmpt' },
+        { media: image(`${P}/hero-scrub-right.jpg`, 'Cursor at the right edge: the model turns the other way', 1600, 1000), frame: 'browser', caption: 'Cursor at the right edge', url: 'prmpt' },
       ],
     },
     {
@@ -82,12 +82,12 @@ const prmpt = {
       __component: 'blocks.rich-text',
       navLabel: 'Frames',
       heading: 'Why the video isn’t a video',
-      body: 'The first build scrubbed two `<video>` elements by setting `currentTime` on every mouse move. Each move is a seek, and a fast sweep made the footage jitter behind the cursor.\n\nThe hero now ships each shot as **121 WebP frames** (1280×714, about 1.9 MB per side), decoded up front and drawn to a canvas with `object-fit: cover` maths at a capped device pixel ratio. Jumping to any frame is just a `drawImage`, so the scrub tracks the cursor exactly — and the frames are lighter than the source MP4s they replaced.',
+      body: 'The first build scrubbed two `<video>` elements by setting `currentTime` on every mouse move. Each move is a seek, and a fast sweep made the footage jitter behind the cursor.\n\nThe hero now ships each shot as **121 WebP frames** (1280×714, about 1.9 MB per side), decoded up front and drawn to a canvas with `object-fit: cover` maths at a capped device pixel ratio. Jumping to any frame is just a `drawImage`, so the scrub tracks the cursor exactly, and the frames are lighter than the source MP4s they replaced.',
     },
     {
       __component: 'blocks.media',
       heading: 'Same page, phone-sized',
-      media: image(`${P}/mobile.jpg`, 'prmpt on a phone — logo, caption and the auto-playing hero', 780, 1688),
+      media: image(`${P}/mobile.jpg`, 'prmpt on a phone: logo, caption and the auto-playing hero', 780, 1688),
       frame: 'phone',
       width: 'narrow',
       caption: 'Below 1024 px the hero moves under the caption, the custom cursor is dropped and the type scales down.',

@@ -10,18 +10,18 @@ const firstmerge = {
   platforms: ['Web'],
   tagline: 'Find a good first issue worth your weekend.',
   summary:
-    'FirstMerge scores every open-source “good first issue” before you spend a weekend on it — checking whether the issue is still unclaimed, the repo is active, and the maintainers actually merge outside contributions — and rolls it all into one Merge Score.',
+    'FirstMerge scores every open-source “good first issue” before you spend a weekend on it. It checks whether the issue is still unclaimed, the repo is active, and the maintainers actually merge outside contributions, and rolls it all into one Merge Score.',
   live: true,
   links: [{ label: 'firstmerge.vercel.app', href: 'https://firstmerge.vercel.app/', kind: 'live' }],
   cover: image('/images/projects/firstmerge.png', 'FirstMerge screenshot', 1440, 900),
   theme: { mode: 'dark', accent: '#2F6BFF', background: '#0A0A0A', surface: '#121214' },
-  hero: { variant: 'browser', media: image('/images/projects/firstmerge.png', 'FirstMerge — issue list with Merge Scores', 1440, 900), url: 'firstmerge.vercel.app' },
+  hero: { variant: 'browser', media: image('/images/projects/firstmerge.png', 'FirstMerge: issue list with Merge Scores', 1440, 900), url: 'firstmerge.vercel.app' },
   blocks: [
     {
       __component: 'blocks.overview',
       navLabel: 'Overview',
       heading: 'Contribute where it will actually land.',
-      body: 'FirstMerge scores every open-source “good first issue” before you spend a weekend on it — checking whether the issue is still unclaimed, the repo is active, and the maintainers actually merge outside contributions — and rolls it all into one **Merge Score**.',
+      body: 'FirstMerge scores every open-source “good first issue” before you spend a weekend on it. It checks whether the issue is still unclaimed, the repo is active, and the maintainers actually merge outside contributions, and rolls it all into one **Merge Score**.',
       facts: [
         { label: 'Role', value: 'Design & Development' },
         { label: 'Year', value: '2025' },

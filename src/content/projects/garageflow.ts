@@ -12,14 +12,14 @@ const garageflow = {
   order: 2,
   title: 'GarageFlow',
   year: '2026',
-  role: 'Design & full-stack — app + API',
+  role: 'Design & full-stack, app + API',
   platforms: ['iOS', 'Android', 'API'],
   tagline: 'A car workshop, run from one live thread.',
   summary:
     'GarageFlow runs a car workshop from the phone: every job card is a live, WhatsApp-style thread where technicians post photos, voice notes and parts, managers approve estimates, and owners watch invoices, GST and cash flow update in real time.',
   live: false,
   links: [],
-  cover: image(`${P}/poster-16x9.jpg`, 'GarageFlow — the job thread on three phones at once', 1600, 900),
+  cover: image(`${P}/poster-16x9.jpg`, 'GarageFlow: the job thread on three phones at once', 1600, 900),
   theme: { mode: 'light', accent: '#FF5A1F', background: '#F7F7F8', surface: '#FFFFFF' },
   hero: {
     variant: 'video',
@@ -29,9 +29,15 @@ const garageflow = {
       height: 720,
       poster: image(`${P}/poster-16x9.jpg`, 'GarageFlow reel poster', 1600, 900),
     }),
+    mobileMedia: video(`${P}/reel-9x16.mp4`, {
+      alt: 'GarageFlow reel, portrait',
+      width: 720,
+      height: 1280,
+      poster: image(`${P}/poster-9x16.jpg`, 'GarageFlow reel poster', 720, 1280),
+    }),
   },
   seo: {
-    title: 'GarageFlow — workshop management in one live thread',
+    title: 'GarageFlow: workshop management in one live thread',
     description: 'Expo + NestJS workshop app: realtime job threads, approvals, GST invoicing and finances for car workshops in India.',
   },
   blocks: [
@@ -39,7 +45,7 @@ const garageflow = {
       __component: 'blocks.overview',
       navLabel: 'Overview',
       heading: 'Workshops run on WhatsApp chaos. This gives every car its own thread.',
-      body: 'Indian car workshops coordinate over calls, paper job cards and a dozen WhatsApp groups. GarageFlow turns each job into one structured, **real-time thread**: the technician documents the work with photos and voice notes, parts land as priced line items, the manager approves the estimate from a push notification, and the owner sees the invoice, GST and collections without asking anyone.\n\nI designed and built both halves — the Expo mobile app and the NestJS API — contract-first, so the app and the server never drift.',
+      body: 'Indian car workshops coordinate over calls, paper job cards and a dozen WhatsApp groups. GarageFlow turns each job into one structured, **real-time thread**: the technician documents the work with photos and voice notes, parts land as priced line items, the manager approves the estimate from a push notification, and the owner sees the invoice, GST and collections without asking anyone.\n\nI designed and built both halves, the Expo mobile app and the NestJS API, contract-first, so the app and the server never drift.',
       facts: [
         { label: 'Role', value: 'Product design, mobile + backend' },
         { label: 'Built', value: '26 Jun → 10 Jul 2026' },
@@ -48,24 +54,16 @@ const garageflow = {
       ],
     },
     {
-      __component: 'blocks.reel',
-      navLabel: 'Reel',
-      heading: 'One job. Three phones. Live.',
-      caption: 'The reel follows a single Tata Nexon through the workshop — the same thread as the technician, the manager and the owner see it.',
-      landscape: video(`${P}/reel-16x9.mp4`, { alt: 'GarageFlow reel, 16:9', width: 1280, height: 720, poster: image(`${P}/poster-16x9.jpg`, '', 1600, 900) }),
-      portrait: video(`${P}/reel-9x16.mp4`, { alt: 'GarageFlow reel, 9:16', width: 720, height: 1280, poster: image(`${P}/poster-9x16.jpg`, '', 720, 1280) }),
-    },
-    {
       __component: 'blocks.features',
       navLabel: 'Product',
       heading: 'Built around the job thread',
       intro: 'Every feature hangs off one idea: the job card is a conversation, and the conversation is the record.',
       items: [
         { tag: 'Realtime', title: 'Live job thread', body: 'Comments, photos, voice notes, parts and status changes stream into a per-job room. WhatsApp-style ticks go from sending to sent to read; optimistic sends reconcile with the server echo.' },
-        { tag: 'Approvals', title: 'Estimate → approval in a tap', body: 'Parts and labour roll up into an estimate; the manager gets a push, reviews the lines and approves or declines — the decision lands back in the thread and releases the job.' },
+        { tag: 'Approvals', title: 'Estimate → approval in a tap', body: 'Parts and labour roll up into an estimate; the manager gets a push, reviews the lines and approves or declines, and the decision lands back in the thread and releases the job.' },
         { tag: 'Voice + media', title: 'Hands-dirty capture', body: 'Hold-to-record voice notes with lock and slide-to-cancel gestures, compressed photo uploads via presigned URLs, and before/after completion photos on delivery.' },
         { tag: 'Money', title: 'GST invoices & payments', body: 'Invoices split CGST/SGST for intra-state sales, record cash / UPI / card payments, render a PDF receipt and open the customer’s WhatsApp with the message pre-filled.' },
-        { tag: 'Owner view', title: 'Finances that can’t go stale', body: 'Collections, receivables, expenses, GST reports and party ledgers are derived from invoices, payments and expenses — never stored as snapshots.' },
+        { tag: 'Owner view', title: 'Finances that can’t go stale', body: 'Collections, receivables, expenses, GST reports and party ledgers are derived from invoices, payments and expenses, never stored as snapshots.' },
         { tag: 'Roles', title: 'RBAC end to end', body: 'Technician, manager and admin each get their own app shell; the API enforces the same roles with global guards, so a tech simply can’t reach finance.' },
       ],
     },
@@ -73,7 +71,7 @@ const garageflow = {
       __component: 'blocks.brand',
       navLabel: 'Brand',
       heading: 'An identity for a workshop that talks',
-      body: 'The app shipped with the default Expo icon, so I drew one: a garage-shaped chat bubble with typing dots — the workshop, mid-conversation. The wordmark is Satoshi Black, the same face as the app UI.',
+      body: 'The app shipped with the default Expo icon, so I drew one: a garage-shaped chat bubble with typing dots: the workshop, mid-conversation. The wordmark is Satoshi Black, the same face as the app UI.',
       logo: image(`${P}/garageflow-lockup.svg`, 'GarageFlow logo lockup', 1400, 300),
       logoBackground: '#FFFFFF',
       palette: [
@@ -84,13 +82,13 @@ const garageflow = {
         { name: 'Thread', hex: '#F0EEF6' },
         { name: 'WhatsApp', hex: '#25D366' },
       ],
-      typefaces: [{ name: 'Satoshi', role: 'UI + wordmark — Regular to Black' }],
+      typefaces: [{ name: 'Satoshi', role: 'UI + wordmark, Regular to Black' }],
     },
     {
       __component: 'blocks.architecture',
       navLabel: 'Architecture',
       heading: 'Contract-first, realtime by default',
-      intro: 'The mobile data model is the contract: `types/api.ts` defines every shape, and the backend’s serializers emit exactly that — money in paise in the database, rupees and Indian date strings on the wire. Hover a node to trace its connections.',
+      intro: 'The mobile data model is the contract: `types/api.ts` defines every shape, and the backend’s serializers emit exactly that: money in paise in the database, rupees and Indian date strings on the wire. Hover a node to trace its connections.',
       layers: [
         {
           label: 'App',
@@ -153,7 +151,7 @@ const garageflow = {
       __component: 'blocks.timeline',
       heading: 'How it came together',
       items: [
-        { date: '26 Jun', title: 'App first, on mock data', body: 'The whole mobile app was designed and built against in-memory fixtures — the fixtures became the contract.' },
+        { date: '26 Jun', title: 'App first, on mock data', body: 'The whole mobile app was designed and built against in-memory fixtures, and the fixtures became the contract.' },
         { date: '27 Jun', title: 'API from an empty repo', body: 'NestJS + Prisma stood up to serve that exact contract, with RBAC, money in paise and Indian formatting in serializers.' },
         { date: 'Early Jul', title: 'Cut-over to live data', body: 'Mock → typed fetch client + TanStack Query; every screen reads live data, optimistic updates included.' },
         { date: '10 Jul', title: 'Realtime + push', body: 'Socket.IO job rooms with the Redis adapter, Expo push for approvals and deliveries.' },

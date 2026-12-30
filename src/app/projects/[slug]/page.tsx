@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Params) {
   if (!project) return { title: 'Project not found', robots: { index: false } };
   // The OG/Twitter image comes from ./opengraph-image.ts.
   return pageMetadata({
-    title: project.seo?.title ?? `${project.title} — ${project.tagline}`,
+    title: project.seo?.title ?? `${project.title}: ${project.tagline}`,
     description: project.seo?.description ?? project.summary,
     path: `/projects/${project.slug}`,
     type: 'article',

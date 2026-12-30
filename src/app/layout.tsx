@@ -12,7 +12,7 @@ import { INDEXABLE, SITE, SITE_URL, personJsonLd, websiteJsonLd } from '@/lib/si
 // own canonical/OG/Twitter fields with pageMetadata() from @/lib/site.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE.title, template: `%s — ${SITE.name}` },
+  title: { default: SITE.title, template: `%s | ${SITE.name}` },
   description: SITE.description,
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE_URL }],

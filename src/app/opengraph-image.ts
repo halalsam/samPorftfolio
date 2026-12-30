@@ -9,5 +9,5 @@ export default function Image() {
   return renderOg({
     eyebrow: 'Portfolio',
     title: 'Full-stack developer & designer.',
-    subtitle: 'Web apps, mobile apps and the servers behind them — designed, built and shipped.',  });
+    subtitle: 'Web apps, mobile apps and the servers behind them. Designed, built and shipped.',  });
 }

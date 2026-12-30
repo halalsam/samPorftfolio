@@ -53,6 +53,8 @@ export type Frame = 'none' | 'browser' | 'phone';
 export interface Hero {
   variant: 'video' | 'image' | 'browser' | 'phone';
   media: Media | null;
+  /** Optional portrait cut shown instead of `media` below md (video/image heroes). */
+  mobileMedia: Media | null;
   url: string | null;
 }
 

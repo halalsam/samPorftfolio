@@ -25,7 +25,7 @@ Both sources go through `lib/content/normalize.ts`, so a block can't tell whethe
   tagline, summary, live, links: [{ label, href, kind: 'live'|'web'|'repo'|'store' }],
   cover,                          // card + social image
   theme: { mode: 'dark'|'light', accent, background, surface },
-  hero:  { variant: 'video'|'image'|'browser'|'phone', media, url },
+  hero:  { variant: 'video'|'image'|'browser'|'phone', media, mobileMedia?, url },  // mobileMedia: portrait cut shown below md (video/image heroes)
   seo:   { title, description },
   blocks: [ { __component: 'blocks.overview', navLabel: 'Overview', ... }, ... ],
 }

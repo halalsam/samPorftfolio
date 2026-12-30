@@ -15,7 +15,7 @@ const ladeDigital = {
   links: [{ label: 'lade.digital', href: 'https://lade.digital/', kind: 'live' }],
   cover: image('/images/projects/lade.png', 'Lade Digital screenshot', 1440, 900),
   theme: { mode: 'light', accent: '#2F5FFF', background: '#F5F5F5', surface: '#FFFFFF' },
-  hero: { variant: 'browser', media: image('/images/projects/lade.png', 'Lade Digital — studio site', 1440, 900), url: 'lade.digital' },
+  hero: { variant: 'browser', media: image('/images/projects/lade.png', 'Lade Digital: studio site', 1440, 900), url: 'lade.digital' },
   blocks: [
     {
       __component: 'blocks.overview',

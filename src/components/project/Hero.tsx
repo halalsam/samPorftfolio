@@ -27,17 +27,26 @@ const lift = (delay: number) => ({
 });
 
 /** Video or image heroes run edge to edge across the panel and grow from
- *  slightly inset to full bleed as they scroll up to the top. */
-function HeroBand({ media }: { media: Media }) {
+ *  slightly inset to full bleed as they scroll up to the top. With a
+ *  portrait cut, phones get that one and md+ gets the landscape master;
+ *  the hidden one never intersects, so it never plays. */
+function HeroBand({ media, mobile }: { media: Media; mobile: Media | null }) {
   const ref = useRef<HTMLDivElement>(null);
   const amp = useAmount(1);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start start'] });
   const scale = useTransform([scrollYProgress, amp], ([p, a]: number[]) => 1 - (1 - p) * 0.06 * a);
+  // Two videos would both preload eagerly, so a split hero only fetches metadata up front.
+  const priority = !mobile || !isVideo(media);
   return (
     <motion.div ref={ref} style={{ scale }} className={`relative mt-16 origin-top sm:mt-24 ${BLEED}`}>
       <Curtain delay={AT.media}>
-        <div className="relative w-full" style={{ aspectRatio: aspectOf(media, '16 / 9') }}>
-          <MediaFill media={media} priority sizes="100vw" sound={isVideo(media)} />
+        {mobile ? (
+          <div className="relative w-full md:hidden" style={{ aspectRatio: aspectOf(mobile, '9 / 16') }}>
+            <MediaFill media={mobile} priority={priority} sizes="100vw" sound={isVideo(mobile)} />
+          </div>
+        ) : null}
+        <div className={`relative w-full ${mobile ? 'hidden md:block' : ''}`} style={{ aspectRatio: aspectOf(media, '16 / 9') }}>
+          <MediaFill media={media} priority={priority} sizes="100vw" sound={isVideo(media)} />
         </div>
       </Curtain>
     </motion.div>
@@ -59,7 +68,7 @@ function HeroMedia({ hero }: { hero: HeroData | null }) {
         <PhoneFrame media={media} priority sizes="340px" delay={AT.media} />
       </div>
     );
-  return <HeroBand media={media} />;
+  return <HeroBand media={media} mobile={hero.mobileMedia ?? null} />;
 }
 
 /** Year, role, platforms and (when it's up) a live status, in labelled

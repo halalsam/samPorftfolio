@@ -23,7 +23,7 @@ export const SITE = {
   shortName: 'sam',
   alternateNames: ['Sam', 'Sammk21'],
   jobTitle: 'Full-Stack Developer & Designer',
-  title: 'Sameer Khan (Sam) — Full-Stack Developer & Designer',
+  title: 'Sameer Khan (Sam) | Full-Stack Developer & Designer',
   // Written for people hiring, not for employers: what Sam makes and for whom.
   description:
     'Sameer Khan (Sam) designs, builds and runs web apps, mobile apps and their servers for founders, startups and small businesses. Next.js, NestJS, React Native.',
@@ -86,13 +86,13 @@ interface PageMeta {
 export const RSS_PATH = '/blog/rss.xml';
 
 export function pageMetadata({ title, description = SITE.description, path = '/', type = 'website', absoluteTitle = false, article, noindex = false }: PageMeta): Metadata {
-  const ogTitle = absoluteTitle || !title ? title ?? SITE.title : `${title} — ${SITE.name}`;
+  const ogTitle = absoluteTitle || !title ? title ?? SITE.title : `${title} | ${SITE.name}`;
   const og = { url: path, siteName: SITE.name, locale: SITE.locale, title: ogTitle, description };
   return {
     title: absoluteTitle ? { absolute: title ?? SITE.title } : title,
     description,
     // The feed is advertised on every page (alternates replace the root's).
-    alternates: { canonical: path, types: { 'application/rss+xml': [{ url: RSS_PATH, title: `${SITE.name} — Blog` }] } },
+    alternates: { canonical: path, types: { 'application/rss+xml': [{ url: RSS_PATH, title: `${SITE.name} | Blog` }] } },
     openGraph:
       type === 'article'
         ? { ...og, type: 'article', publishedTime: article?.publishedTime, modifiedTime: article?.modifiedTime, authors: [SITE_URL], tags: article?.tags }
@@ -152,7 +152,7 @@ export const projectJsonLd = (project: Project) => {
       '@id': `${url}#work`,
       url,
       name: project.title,
-      headline: project.seo?.title ?? `${project.title} — ${project.tagline}`,
+      headline: project.seo?.title ?? `${project.title}: ${project.tagline}`,
       description: project.seo?.description ?? project.summary,
       abstract: project.tagline,
       image,
@@ -192,7 +192,7 @@ export const blogJsonLd = (posts: Pick<Post, 'slug'>[]) => [
     '@type': 'Blog',
     '@id': BLOG_ID,
     url: BLOG_URL,
-    name: `${SITE.name} — Blog`,
+    name: `${SITE.name} | Blog`,
     description: BLOG_DESCRIPTION,
     inLanguage: 'en',
     author: author(),

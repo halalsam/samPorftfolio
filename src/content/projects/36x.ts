@@ -12,12 +12,12 @@ const x36 = {
   kind: 'case-study',
   order: 1,
   title: '36X',
-  year: '2025—26',
+  year: '2025-26',
   role: 'Full-stack + infrastructure',
   platforms: ['Web', 'Commerce', 'CMS', 'Self-hosted'],
   tagline: 'Born on brick. Built for motion.',
   summary:
-    '36X is a streetwear label where art meets apparel. I built the whole thing — a cinematic Next.js storefront, a Medusa commerce engine, a Strapi CMS kept in two-way sync, and the self-hosted infrastructure underneath: twelve containers behind Traefik with zero-downtime deploys.',
+    '36X is a streetwear label where art meets apparel. I built the whole thing: a cinematic Next.js storefront, a Medusa commerce engine, a Strapi CMS kept in two-way sync, and the self-hosted infrastructure underneath: twelve containers behind Traefik with zero-downtime deploys.',
   live: true,
   links: [
     { label: 'live.36x.in', href: 'https://live.36x.in/', kind: 'live' },
@@ -33,9 +33,15 @@ const x36 = {
       height: 720,
       poster: image(`${P}/poster-16x9.jpg`, '36X reel poster', 1600, 900),
     }),
+    mobileMedia: video(`${P}/reel-9x16.mp4`, {
+      alt: '36X reel, portrait',
+      width: 720,
+      height: 1280,
+      poster: image(`${P}/poster-9x16.jpg`, '36X reel poster', 720, 1280),
+    }),
   },
   seo: {
-    title: '36X — streetwear commerce, built end to end',
+    title: '36X: streetwear commerce, built end to end',
     description: 'Next.js storefront, Medusa v2 commerce, Strapi 5 CMS and self-hosted Docker/Traefik infrastructure with zero-downtime deploys.',
   },
   blocks: [
@@ -43,7 +49,7 @@ const x36 = {
       __component: 'blocks.overview',
       navLabel: 'Overview',
       heading: 'A streetwear brand needs a store that feels like the street.',
-      body: '36X wanted drops, collections and a community to feel cinematic — brick walls, moon phases, graffiti — without giving up a fast, reliable commerce core. So the storefront is art-directed and motion-heavy, while everything behind it is boring in the best way: **typed commerce workflows, a CMS editors actually use, search that forgives typos, and infrastructure that deploys without dropping a request.**',
+      body: '36X wanted drops, collections and a community to feel cinematic (brick walls, moon phases, graffiti) without giving up a fast, reliable commerce core. So the storefront is art-directed and motion-heavy, while everything behind it is boring in the best way: **typed commerce workflows, a CMS editors actually use, search that forgives typos, and infrastructure that deploys without dropping a request.**',
       facts: [
         { label: 'Role', value: 'Design, full-stack, DevOps' },
         { label: 'Storefront', value: 'Next.js 16 · React 19 · GSAP' },
@@ -52,22 +58,14 @@ const x36 = {
       ],
     },
     {
-      __component: 'blocks.reel',
-      navLabel: 'Reel',
-      heading: 'One continuous camera, no cuts.',
-      caption: 'A 60fps product reel: real storefront captures, rebuilt checkout and admin UI, and the infra dashboards — all values read from the repo.',
-      landscape: video(`${P}/reel-16x9.mp4`, { alt: '36X reel, 16:9', width: 1280, height: 720, poster: image(`${P}/poster-16x9.jpg`, '', 1600, 900) }),
-      portrait: video(`${P}/reel-9x16.mp4`, { alt: '36X reel, 9:16', width: 720, height: 1280, poster: image(`${P}/poster-9x16.jpg`, '', 720, 1280) }),
-    },
-    {
       __component: 'blocks.gallery',
       navLabel: 'Storefront',
       heading: 'Walk through the shop',
       columns: 2,
       items: [
-        { media: image(`${P}/home-desktop-top.jpg`, '36X home — Born on brick, built for motion', 1600, 1000), frame: 'browser', caption: 'Home', url: '36x.in' },
-        { media: image(`${P}/collection-desktop-top.jpg`, '36X Moonphase collection', 1600, 1000), frame: 'browser', caption: 'Collection — Moonphase', url: '36x.in/collections/moonphase' },
-        { media: image(`${P}/product-desktop-top.jpg`, '36X product page — Procrastination Tee', 1600, 1000), frame: 'browser', caption: 'Product', url: '36x.in/products/procrastination-tee' },
+        { media: image(`${P}/home-desktop-top.jpg`, '36X home: Born on brick, built for motion', 1600, 1000), frame: 'browser', caption: 'Home', url: '36x.in' },
+        { media: image(`${P}/collection-desktop-top.jpg`, '36X Moonphase collection', 1600, 1000), frame: 'browser', caption: 'Collection: Moonphase', url: '36x.in/collections/moonphase' },
+        { media: image(`${P}/product-desktop-top.jpg`, '36X product page: Procrastination Tee', 1600, 1000), frame: 'browser', caption: 'Product', url: '36x.in/products/procrastination-tee' },
         { media: image(`${P}/timeline-desktop-top.jpg`, '36X collection timeline', 1600, 1000), frame: 'browser', caption: 'Collection timeline', url: '36x.in/collection-timeline' },
       ],
     },
@@ -80,7 +78,7 @@ const x36 = {
         { tag: 'Checkout', title: 'Razorpay checkout', body: 'Multi-step checkout with pincode auto-fill, a custom Razorpay payment provider (UPI, cards, netbanking, wallets, EMI) and cash on delivery.' },
         { tag: 'Content ops', title: 'Two-way Strapi ⇄ Medusa sync', body: '24 event subscribers push products, variants, options, collections and categories into Strapi; a webhook brings edits back; a nightly job and an admin page run full syncs with live progress.' },
         { tag: 'Email', title: 'Transactional email', body: 'A Resend notification provider sends order-placed, status and transfer emails from Medusa workflows.' },
-        { tag: 'Growth', title: 'Server-side conversions', body: 'A marketing-analytics module fires Google, Meta CAPI and TikTok Events from order subscribers — plus self-hosted Umami for privacy-friendly traffic.' },
+        { tag: 'Growth', title: 'Server-side conversions', body: 'A marketing-analytics module fires Google, Meta CAPI and TikTok Events from order subscribers, plus self-hosted Umami for privacy-friendly traffic.' },
         { tag: 'Editors', title: 'Draft previews + reviews', body: 'Strapi draft mode previews on the storefront, Google sign-in for customers, and moderated product reviews.' },
       ],
     },
@@ -88,7 +86,7 @@ const x36 = {
       __component: 'blocks.architecture',
       navLabel: 'Architecture',
       heading: 'How it’s wired',
-      intro: 'Twelve Docker Compose services on one server behind Traefik, with health checks gating every dependency. Every line below is a real call in the code — hover a node to trace it.',
+      intro: 'Twelve Docker Compose services on one server behind Traefik, with health checks gating every dependency. Every line below is a real call in the code. Hover a node to trace it.',
       layers: [
         {
           label: 'Client',
@@ -138,7 +136,7 @@ const x36 = {
       ],
       notes: [
         'Push to main → paths-filter decides which services changed → SSH deploy rebuilds only those.',
-        'Storefront and API roll out with docker-rollout: new replicas pass health checks before the old ones drain — zero downtime.',
+        'Storefront and API roll out with docker-rollout: new replicas pass health checks before the old ones drain, so there is no downtime.',
       ],
     },
     {

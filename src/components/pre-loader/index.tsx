@@ -85,7 +85,7 @@ const PreLoader = () => {
       const showBootLine = () => {
         const line = BOOT_LINES[lineIdx % BOOT_LINES.length];
         lineIdx += 1;
-        langEl.textContent = `stdout — ${line.lang}`;
+        langEl.textContent = `stdout: ${line.lang}`;
         const target = line.code;
         let frame = 0;
         const frames = 9;
@@ -284,7 +284,7 @@ const PreLoader = () => {
         {/* Glitch boot text — "loading" straight from the metal */}
         <div className="pl-boot pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center">
           <p className="pl-boot-lang font-mono text-[10px] uppercase tracking-[0.4em] text-[#ff2b1f]">
-            stdout — x86 ASM
+            stdout: x86 ASM
           </p>
           <p className="pl-boot-code font-mono text-[clamp(14px,3.4vw,30px)] text-[#e8e6e3]">
             printf(&quot;loading...&quot;);
