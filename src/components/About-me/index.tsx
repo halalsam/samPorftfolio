@@ -5,19 +5,17 @@ import {
   useTransform,
   motion,
   useInView,
-  useReducedMotion,
-  type MotionValue,
 } from 'framer-motion';
 import Image from 'next/image';
 import SectionTitle from '@/components/Common/section-title';
-import React, { useRef } from 'react';
+import React, { useRef, type CSSProperties } from 'react';
 import { PiArrowBendRightDownThin } from 'react-icons/pi';
 
 const services = [
   {
     title: 'Websites & web apps',
     artifact: 'bloom',
-    top: 'top-[12%]',
+    top: 'top-[12svh]',
     description:
       'An online store, a customer login, an admin page for your team. I build what people see and everything behind it.',
     bullets: [
@@ -29,7 +27,7 @@ const services = [
   {
     title: 'Phone & desktop apps',
     artifact: 'quad',
-    top: 'top-[20%]',
+    top: 'top-[20svh]',
     description:
       'One app that works on iPhone and Android, taken all the way to the app stores. Need it on a PC with no internet? I build those too.',
     bullets: [
@@ -41,7 +39,7 @@ const services = [
   {
     title: 'Hosting & upkeep',
     artifact: 'rings',
-    top: 'top-[28%]',
+    top: 'top-[28svh]',
     description:
       'I run what I build. I set up the servers and backups and put your product live, so it can grow without waking you at 3am.',
     bullets: [
@@ -53,7 +51,7 @@ const services = [
   {
     title: 'Design & motion',
     artifact: 'petals',
-    top: 'top-[36%]',
+    top: 'top-[36svh]',
     description:
       'Interfaces that feel designed, not assembled. I design the screens and build them too, so nothing gets lost in between.',
     bullets: [
@@ -149,97 +147,60 @@ interface ServiceCardProps {
   service: Service;
   index: number;
   total: number;
-  stackProgress: MotionValue<number>;
 }
 
-const ServiceCard = ({ service, index, total, stackProgress }: ServiceCardProps) => {
-  const reduceMotion = useReducedMotion();
-
-  // Artifact parallax rides the shared stack progress — one scroll
-  // subscription for the whole stack instead of one per card. It sweeps the
-  // full stack scroll, and each card only shows a slice of that, so the
-  // drift stays slow and parallax-like instead of sprinting through the
-  // card's own segment.
-  const artifactY = useTransform(stackProgress, [0, 1], [100, -100]);
-  const artifactRotate = useTransform(stackProgress, [0, 1], [0, 45]);
-
-  // Depth: while later cards slide over this one, it recedes — scales down
-  // and dims, so the stack reads as layers instead of a flat pile.
-  const targetScale = 1 - (total - 1 - index) * 0.05;
-  const scale = useTransform(
-    stackProgress,
-    [index / total, 1],
-    [1, targetScale]
-  );
-  // Dimming is a black overlay animating opacity — compositor-only, unlike
-  // a brightness() filter which repaints the whole card every scroll frame.
-  // Each covering card darkens this one a step further, and the ramp runs
-  // only while that card is sliding over — cards dim one by one, deepest
-  // darkest, top card untouched.
+// The outer element only sticks; the inner one carries the depth effect. All
+// of the scroll-linked motion is CSS (.service-* in globals.css), so it runs
+// on the compositor in step with touch scrolling instead of trailing it from
+// the main thread. Pins use svh because a percentage follows the live viewport
+// height, which jumps every time a mobile browser's URL bar shows or hides.
+const ServiceCard = ({ service, index, total }: ServiceCardProps) => {
   const coversAbove = total - 1 - index;
-  const dimRange = coversAbove
-    ? Array.from({ length: coversAbove + 1 }, (_, c) => (index + 1 + c) / total)
-    : [0, 1];
-  const dimLevels = coversAbove
-    ? Array.from({ length: coversAbove + 1 }, (_, c) => c * 0.22)
-    : [0, 0];
-  const dimOpacity = useTransform(stackProgress, dimRange, dimLevels);
+  const vars = {
+    '--from': index / total,
+    '--dim-from': (index + 1) / total,
+    '--recede': 1 - coversAbove * 0.05,
+    '--dim': coversAbove * 0.22,
+  } as CSSProperties;
 
   return (
-    <motion.div
-      style={
-        reduceMotion
-          ? undefined
-          : { scale, transformOrigin: 'top center', willChange: 'transform' }
-      }
-      className={`sticky ${service.top} overflow-hidden rounded-3xl border border-[#b9bcc133] bg-[#000] px-4 py-8 sm:px-10 sm:py-10`}
-    >
-      <h3 className="text-left text-[6.5vw] font-bold leading-none sm:text-[4.5vw] md:text-[3.5vw]">
-        {service.title}
-      </h3>
-      <div className="relative mt-6 flex min-h-[20vh] flex-col place-items-start gap-x-20 sm:mt-8 lg:grid lg:grid-cols-12">
-        <p className="col-span-12 max-w-[44ch] text-base font-medium text-[#b9bcc1] lg:col-span-6">
-          {service.description}
-        </p>
-        <div className="col-span-6 flex w-full flex-col gap-y-4 pt-8 text-lg sm:text-xl lg:pt-0 2xl:text-2xl">
-          {service.bullets.map((bullet) => (
-            <span key={bullet} className="font-bold">
-              {bullet}
-            </span>
-          ))}
+    <div className={`sticky ${service.top}`} style={vars}>
+      <div className="service-card relative isolate overflow-hidden rounded-3xl border border-[#b9bcc133] bg-[#000] px-4 py-8 sm:px-10 sm:py-10">
+        <h3 className="text-left text-[6.5vw] font-bold leading-none sm:text-[4.5vw] md:text-[3.5vw]">
+          {service.title}
+        </h3>
+        <div className="relative mt-6 flex min-h-[20vh] flex-col place-items-start gap-x-20 sm:mt-8 lg:grid lg:grid-cols-12">
+          <p className="col-span-12 max-w-[44ch] text-base font-medium text-[#b9bcc1] lg:col-span-6">
+            {service.description}
+          </p>
+          <div className="col-span-6 flex w-full flex-col gap-y-4 pt-8 text-lg sm:text-xl lg:pt-0 2xl:text-2xl">
+            {service.bullets.map((bullet) => (
+              <span key={bullet} className="font-bold">
+                {bullet}
+              </span>
+            ))}
+          </div>
+          <span className="service-artifact pointer-events-none absolute bottom-0 -z-10 flex w-full items-end justify-end opacity-30">
+            <svg
+              className="service-artifact-mark"
+              width="280"
+              height="280"
+              viewBox="0 0 280 280"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d={artifactPaths[service.artifact]}
+                fill="#3b3b3b"
+              />
+            </svg>
+          </span>
         </div>
-        <motion.span
-          style={
-            reduceMotion ? undefined : { y: artifactY, willChange: 'transform' }
-          }
-          className="pointer-events-none absolute bottom-0 -z-10 flex w-full items-end justify-end opacity-30"
-        >
-          <motion.svg
-            style={
-              reduceMotion
-                ? undefined
-                : { rotate: artifactRotate, willChange: 'transform' }
-            }
-            width="280"
-            height="280"
-            viewBox="0 0 280 280"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              fillRule="evenodd"
-              clipRule="evenodd"
-              d={artifactPaths[service.artifact]}
-              fill="#3b3b3b"
-            />
-          </motion.svg>
-        </motion.span>
+        <div className="service-dim pointer-events-none absolute inset-0 bg-black opacity-0" />
       </div>
-      <motion.div
-        style={{ opacity: reduceMotion ? 0 : dimOpacity }}
-        className="pointer-events-none absolute inset-0 bg-black"
-      />
-    </motion.div>
+    </div>
   );
 };
 
@@ -257,11 +218,6 @@ const AboutMe = () => {
   const text =
     "I'm Sam. I design your app or website, write the code, put it live and look after it once it's running. You talk to one person the whole way through.";
   const stackTitle = 'TheStack.';
-  const cardsRef = useRef(null);
-  const { scrollYProgress: cardsProgress } = useScroll({
-    target: cardsRef,
-    offset: ['start start', 'end end'],
-  });
   const description = useRef(null);
   const stackRef = useRef(null);
   const isInView = useInView(description, { once: true });
@@ -399,8 +355,7 @@ const AboutMe = () => {
         </div>
         <div className="mt-12 w-full">
           <div
-            ref={cardsRef}
-            className="relative flex flex-col justify-between gap-y-16"
+            className="service-stack relative flex flex-col justify-between gap-y-16"
           >
             {services.map((service, index) => (
               <ServiceCard
@@ -408,7 +363,6 @@ const AboutMe = () => {
                 service={service}
                 index={index}
                 total={services.length}
-                stackProgress={cardsProgress}
               />
             ))}
           </div>

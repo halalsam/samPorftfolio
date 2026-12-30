@@ -495,6 +495,81 @@
     }
   }
 
+  /* Service cards: as later cards slide over one, it scales down and dims.
+   Browsers without scroll timelines just get the plain sticky stack. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .service-stack {
+        view-timeline: --service-stack block;
+        /* Scroll distance from the stack's top reaching the viewport top to
+         its bottom reaching the viewport bottom. svh, not the live height,
+         so a moving URL bar can't shift the progress. */
+        --travel: (100% - 100svh);
+      }
+      .service-card,
+      .service-dim,
+      .service-artifact,
+      .service-artifact-mark {
+        animation: service-recede linear both;
+        animation-timeline: --service-stack;
+        animation-range: exit-crossing calc(var(--travel) * var(--start, 0))
+          exit-crossing calc(var(--travel));
+      }
+      .service-card {
+        --start: var(--from);
+        transform-origin: top center;
+        will-change: transform;
+      }
+      .service-dim {
+        --start: var(--dim-from);
+        animation-name: service-dim;
+        will-change: opacity;
+      }
+      .service-artifact {
+        --start: 0;
+        animation-name: service-drift;
+        will-change: transform;
+      }
+      .service-artifact-mark {
+        --start: 0;
+        animation-name: service-turn;
+        will-change: transform;
+      }
+    }
+  }
+  @keyframes service-recede {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(var(--recede));
+    }
+  }
+  @keyframes service-dim {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: var(--dim);
+    }
+  }
+  @keyframes service-drift {
+    from {
+      transform: translateY(100px);
+    }
+    to {
+      transform: translateY(-100px);
+    }
+  }
+  @keyframes service-turn {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(45deg);
+    }
+  }
+
   .reveal {
     visibility: hidden;
     position: relative;
