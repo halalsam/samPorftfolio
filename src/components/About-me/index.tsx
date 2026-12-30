@@ -318,9 +318,10 @@ const AboutMe = () => {
                 className="from-black-500 relative h-full w-full  "
               >
                 <Image
-                  src="/sam-bw.jpg"
-                  alt="Sam Khan"
+                  src="/images/sam-about-bw.jpg"
+                  alt="Sameer Khan (Sam), in sunglasses, pulling a face at the camera"
                   fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 38vw, 65vw"
                   className="rounded-lg object-cover object-center "
                 />
               </motion.div>
@@ -436,7 +437,7 @@ const AboutMe = () => {
               })}
             </div>
             <div className="flex flex-col items-center gap-x-5 text-xl sm:flex-row">
-              <h1>tools I ship with, daily</h1>
+              <h2>tools I ship with, daily</h2>
               <span className="text-3xl">
                 <PiArrowBendRightDownThin />
               </span>
